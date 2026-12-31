@@ -9,46 +9,6 @@ import random
 ALPHABET = "abcdefghijklmnopqrstuvwxyz"
 MAX_WRONG = 6
 
-MARVEL = {
-    "thor": "hero", "wasp": "hero", "storm": "hero", "rogue": "hero",
-    "beast": "hero", "blade": "hero", "groot": "hero", "vision": "hero",
-    "falcon": "hero", "gambit": "hero", "rocket": "hero", "mantis": "hero",
-    "panther": "hero", "strange": "hero", "cyclops": "hero",
-    "loki": "Asgardian", "odin": "Asgardian", "frigga": "Asgardian",
-    "doom": "villain", "ares": "villain", "zeus": "villain",
-    "venom": "villain", "rhino": "villain", "hydra": "villain",
-    "goblin": "villain", "lizard": "villain", "nebula": "villain",
-    "carnage": "villain", "electro": "villain", "vulture": "villain",
-    "sandman": "villain", "kingpin": "villain", "magneto": "villain",
-    "stark": "last name", "rogers": "last name", "parker": "last name",
-    "banner": "last name", "barton": "last name", "barnes": "last name",
-    "wilson": "last name", "lang": "last name", "quill": "last name",
-    "osborn": "last name", "grey": "last name", "spector": "last name",
-    "jones": "last name", "castle": "last name", "fisk": "last name",
-    "stacy": "last name", "wong": "last name", "xavier": "last name",
-    "peter": "first name", "steve": "first name", "bruce": "first name",
-    "clint": "first name", "scott": "first name", "carol": "first name",
-    "hope": "first name", "stephen": "first name", "matt": "first name",
-    "wade": "first name", "logan": "first name", "marc": "first name",
-    "jessica": "first name", "luke": "first name", "jane": "first name",
-    "gwen": "first name", "harry": "first name", "norman": "first name",
-    "kurt": "first name", "jean": "first name", "reed": "first name",
-    "nick": "first name", "bucky": "first name",
-    "marvel": "item or idea", "avenger": "item or idea",
-    "shield": "item or idea", "hero": "item or idea",
-    "power": "item or idea", "snap": "item or idea",
-    "stone": "item or idea", "cape": "item or idea",
-    "mask": "item or idea", "suit": "item or idea",
-    "tower": "item or idea", "gamma": "item or idea",
-    "serum": "item or idea", "hammer": "item or idea",
-    "cosmic": "item or idea", "skull": "item or idea",
-    "mind": "item or idea", "soul": "item or idea",
-    "time": "item or idea", "space": "item or idea",
-    "swing": "item or idea", "mutant": "item or idea",
-    "villain": "item or idea", "eternal": "item or idea",
-    "sanctum": "item or idea",
-}
-
 
 def getUserInputInteger():
     '''
@@ -167,23 +127,6 @@ def word_tracker(word, guessed):
     return " ".join(c if c in guessed else "_" for c in word)
 
 
-def useMarvelWords(words):
-    '''
-    Returns only the words from the list that are in the MARVEL set.
-    '''
-    return [w for w in words if w in MARVEL]
-
-
-def getHint(word, mode):
-    '''
-    Returns a hint for the word: its Marvel category in mode 1,
-    or its length in mode 0.
-    '''
-    if mode == 1:
-        return "Marvel " + MARVEL.get(word, "word")
-    return str(len(word)) + "-letter word"
-
-
 def isWon(word, guessed):
     '''
     Returns True if every letter in word has been guessed.
@@ -211,7 +154,7 @@ def runGame(filename, randomSeed):
 
     mode = -1
     while mode != 0 and mode != 1:
-        print("Mode: 0 = All Words, 1 = Marvel Terms")
+        print("Mode: 0 = All Words")
         mode = getUserInputInteger()
 
     length = 0
@@ -236,8 +179,8 @@ def runGame(filename, randomSeed):
             wrongText = "(none)"
         else:
             wrongText = ", ".join(wrongLetters)
-        status = ["Hint: " + getHint(secret, mode),
-                  "Word: " + word_tracker(secret, guessed),
+        status = [
+                    "Word: " + word_tracker(secret, guessed),
                   "Wrong: " + wrongText,
                   "Stones: " + stone_counter(wrong)]
         print()
